@@ -1,28 +1,232 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Random Cats</title>
-</head>
-<body>
-    <h1>Random Cats</h1>
-    <br>
-    <button id="newCatBtn">Get another cat 🐱</button>
-    <br>
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./style.css" />
+    <title>Michi Match</title>
+  </head>
+  <body>
+    <div class="page-container">
+      <header>
+        <h1>Cat Match</h1>
+      </header>
+      <div class="main-grid">
+        <section class="section-aleatorios">
+          <span id="error"></span>
+          <section id="randomMichis">
+            <h2 id="section-title">Michis aleatorios</h2>
+            <button
+              class="carousel-arrow left"
+              onclick="loadRandomMichis()"
+              title="Recargar michis aleatorios"
+            >
+              &#8592;
+            </button>
+            <div class="carousel">
+              <div class="carousel-track">
+                <div class="carousel-card">
+                  <img id="img1" width="150" alt="Foto gatito aleatorio" />
+                  <div class="carousel-actions">
+                    <!-- <button onclick="deleteMichi(1)" class="tinder-btn nope">
+                      ✖
+                    </button> -->
+                    <button
+                      onclick="saveFavouriteMichi(data[0].id)"
+                      id="btn1"
+                      class="tinder-btn like"
+                    >
+                      ❤
+                    </button>
+                  </div>
+                </div>
+                <div class="carousel-card">
+                  <img id="img2" width="150" alt="Foto gatito aleatorio" />
+                  <div class="carousel-actions">
+                    <!-- <button onclick="deleteMichi(2)" class="tinder-btn nope">
+                      ✖
+                    </button> -->
+                    <button
+                      onclick="saveFavouriteMichi(data[1].id)"
+                      id="btn2"
+                      class="tinder-btn like"
+                    >
+                      ❤
+                    </button>
+                  </div>
+                </div>
+                <div class="carousel-card">
+                  <img id="img3" width="150" alt="Foto gatito aleatorio" />
+                  <div class="carousel-actions">
+                    <!-- <button onclick="deleteMichi(3)" class="tinder-btn nope">
+                      ✖
+                    </button> -->
+                    <button
+                      onclick="saveFavouriteMichi(data[2].id)"
+                      id="btn3"
+                      class="tinder-btn like"
+                    >
+                      ❤
+                    </button>
+                  </div>
+                </div>
+                <div class="carousel-card">
+                  <img id="img4" width="150" alt="Foto gatito aleatorio" />
+                  <div class="carousel-actions">
+                    <!-- <button onclick="deleteMichi(4)" class="tinder-btn nope">
+                      ✖
+                    </button> -->
+                    <button
+                      onclick="saveFavouriteMichi(data[3].id)"
+                      id="btn4"
+                      class="tinder-btn like"
+                    >
+                      ❤
+                    </button>
+                  </div>
+                </div>
+                <div class="carousel-card">
+                  <img id="img5" width="150" alt="Foto gatito aleatorio" />
+                  <div class="carousel-actions">
+                    <button
+                      onclick="saveFavouriteMichi(data[4].id)"
+                      id="btn5"
+                      class="tinder-btn like"
+                    >
+                      ❤
+                    </button>
+                  </div>
+                </div>
+                <div class="carousel-card">
+                  <img id="img6" width="150" alt="Foto gatito aleatorio" />
+                  <div class="carousel-actions">
+                    <button
+                      onclick="saveFavouriteMichi(data[5].id)"
+                      id="btn6"
+                      class="tinder-btn like"
+                    >
+                      ❤
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <button
+              class="carousel-arrow right"
+              onclick="loadRandomMichis()"
+              title="Recargar michis aleatorios"
+            >
+              &#8594;
+            </button>
+          </section>
+        </section>
+        <section class="section-favoritos" id="favoriteMichis">
+          <h2 id="section-title">Michis favoritos</h2>
+          <div class="match-track">
+            <!-- Los artículos de michis favoritos se renderizan aquí -->
+          </div>
+        </section>
+        <section class="section-subir">
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              gap: 12px;
+            "
+          >
+            <h2>Subir michi</h2>
+            <button
+              id="openUploadModal"
+              style="
+                background: #fd267d;
+                color: #fff;
+                border: none;
+                border-radius: 50%;
+                width: 40px;
+                height: 40px;
+                font-size: 1.5rem;
+                cursor: pointer;
+                box-shadow: 0 2px 8px #fd267d44;
+              "
+            >
+              ⬆️
+            </button>
+          </div>
+        </section>
+        <!-- Modal para subir michi -->
+        <div id="uploadModal" class="michi-modal" style="display: none">
+          <div class="michi-modal-bg"></div>
+          <div class="michi-modal-content" style="max-width: 400px">
+            <h2 style="color: #fd267d">Subir michi</h2>
+            <form
+              id="uploadFormModal"
+              enctype="multipart/form-data"
+              style="
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 16px;
+              "
+            >
+              <input
+                type="file"
+                name="file"
+                accept="image/*"
+                style="width: 100%"
+              />
+              <img
+                id="uploadPreviewModal"
+                src=""
+                alt="Previsualización"
+                style="
+                  display: none;
+                  max-width: 200px;
+                  border-radius: 12px;
+                  box-shadow: 0 2px 8px #fd267d44;
+                "
+              />
+              <button
+                type="button"
+                id="uploadMichiModalBtn"
+                style="
+                  background: #fd267d;
+                  color: #fff;
+                  border: none;
+                  border-radius: 8px;
+                  padding: 8px 24px;
+                  font-size: 1rem;
+                  cursor: pointer;
+                "
+              >
+                Subir
+              </button>
+            </form>
+            <button id="closeUploadModal" class="michi-modal-close">✖</button>
+          </div>
+        </div>
+        <footer>
+          Todos los derechos reservados &copy; hecho por Luis Francisco Venegas
+          Villanueva, en el curso de de API REST con Javascript el 2025-10-05
+        </footer>
+      </div>
+    </div>
 
-    <img id="Img_1" alt="Random cat photo">
-    <img id="Img_2" alt="Random cat photo">
-    <img id="Img_3" alt="Random cat photo">
-    <img id="Img_4" alt="Random cat photo">
-    <img id="Img_5" alt="Random cat photo">
-    <img id="Img_6" alt="Random cat photo">
-    <img id="Img_7" alt="Random cat photo">
-    <img id="Img_8" alt="Random cat photo">
-    <img id="Img_9" alt="Random cat photo">
-    <img id="Img_10" alt="Random cat photo">
+    <!-- Modal para previsualización de michi -->
+    <div id="michiModal" class="michi-modal" style="display: none">
+      <div class="michi-modal-bg"></div>
+      <div class="michi-modal-content">
+        <img id="michiModalImg" src="" alt="Previsualización michi" />
+        <div class="michi-modal-actions">
+          <button id="michiModalLike" class="tinder-btn like">❤</button>
+          <button style="display: none;" id="michiModalNope" class="tinder-btn nope">✖</button>
+        </div>
+        <button id="michiModalClose" class="michi-modal-close">✖</button>
+      </div>
+    </div>
 
-  <script type="module" src="./main.js"></script>
-</body>
+    <script src="./main.js"></script>
+  </body>
 </html>

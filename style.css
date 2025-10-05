@@ -1,0 +1,415 @@
+/* --- Layout General --- */
+body {
+  background: linear-gradient(135deg, #fd267d 0%, #ff6036 100%);
+  font-family: 'Segoe UI', 'Arial', sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+h2 {
+  color: #fff;
+  font-size: 2rem;
+  margin-bottom: 16px;
+  padding-top: 1px;
+  text-align: center;
+}
+
+.page-container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-grid {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100vw;
+}
+
+/* --- Secciones principales --- */
+.section-aleatorios,
+.section-favoritos,
+.section-subir {
+  width: 100vw;
+  box-sizing: border-box;
+  padding: 0 32px;
+  overflow: hidden;
+}
+.section-aleatorios {
+  flex: 0 0 50%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  box-sizing: border-box;
+  padding: 0;
+}
+.section-favoritos {
+  flex: 0 0 25%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.section-subir {
+  flex: 0 0 20%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+footer {
+  flex: 0 0 5%;
+  width: 100%;
+  background: #fff3f7;
+  color: #fd267d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  border-top: 1px solid #fd267d33;
+}
+
+header {
+  flex: 0 0 5%;
+  width: 100%;
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* --- Carrusel de Michis Aleatorios --- */
+.carousel {
+  position: relative;
+  width: 100vw;
+  max-width: 100vw;
+  overflow: auto;
+  margin: 0 auto 24px auto;
+}
+.carousel-track {
+  display: flex;
+  transition: transform 0.4s cubic-bezier(.77,0,.18,1);
+  gap: 30px;
+  overflow: auto;
+  /* padding: 25px; */
+  width: 100vw;
+  justify-content: center;
+  -webkit-transition: transform 0.4s cubic-bezier(.77,0,.18,1);
+  -moz-transition: transform 0.4s cubic-bezier(.77,0,.18,1);
+  -ms-transition: transform 0.4s cubic-bezier(.77,0,.18,1);
+  -o-transition: transform 0.4s cubic-bezier(.77,0,.18,1);
+}
+
+/* --- Tarjeta de Michi Aleatorio --- */
+.carousel-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+  width: 220px;
+  min-width: 220px;
+  max-width: 220px;
+  box-sizing: border-box;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: transform 0.2s, box-shadow 0.2s, opacity 0.3s;
+  height: 320px;
+  overflow: hidden;
+}
+/* Imagen dentro de la tarjeta aleatoria */
+.carousel-card img {
+  /* Centrada y circular, escala responsiva */
+  width: 95%;
+  height: auto;
+  max-width: 270px;
+  max-height: 270px;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  margin: auto;
+  background: #fff;
+  box-shadow: 0 0 0 6px #fd267d44;
+  /* Animación de zoom en hover */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.carousel-card img:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+/* --- Botones de acción en la tarjeta --- */
+.carousel-actions {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  height: 30%;
+  width: 100%;
+  padding: 0 16px;
+  box-sizing: border-box;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: transparent;
+}
+.carousel-actions .tinder-btn {
+  width: 48px;
+  height: 48px;
+  font-size: 2rem;
+  margin: 0;
+}
+
+/* --- Favoritos (tarjetas circulares alineadas horizontalmente, botón X visible) --- */
+.match-track {
+  display: flex;
+  flex-direction: row;
+  gap: 24px;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.match-card {
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 4px 16px rgba(253,38,125,0.15);
+  border: 4px solid #fd267d;
+  width: 120px;
+  height: 120px;
+  min-width: 120px;
+  min-height: 120px;
+  max-width: 120px;
+  max-height: 120px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin-bottom: 8px;
+  transition: box-shadow 0.2s;
+}
+.match-card img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #fd267d44;
+  background: #fff;
+  display: block;
+  margin: 0 auto;
+  transition: transform 0.2s;
+}
+.match-card img:hover {
+  transform: scale(1.12);
+}
+.match-card .remove-btn {
+  background: #fd267d;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  font-size: 1.1rem;
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px #fd267d44;
+  transition: background 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+.match-card .remove-btn:hover {
+  background: #ff6036;
+}
+
+/* --- Tarjetas tipo Tinder (no usadas en favoritos ahora) --- */
+.tinder-container {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+  padding: 32px 24px;
+  width: 350px;
+  max-width: 90vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.tinder-card {
+  background: #f7f7f7;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+  width: 100%;
+  margin-bottom: 24px;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.tinder-card img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin-bottom: 16px;
+}
+.tinder-card h2 {
+  margin: 0 0 8px 0;
+  font-size: 1.5rem;
+  color: #fd267d;
+}
+.tinder-card p {
+  margin: 0;
+  color: #333;
+  font-size: 1rem;
+}
+.tinder-actions {
+  display: flex;
+  gap: 32px;
+  margin-top: 16px;
+}
+.tinder-btn {
+  background: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+  font-size: 2rem;
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+}
+.tinder-btn.like {
+  color: #27ae60;
+}
+.tinder-btn.nope {
+  color: #fd267d;
+}
+.tinder-btn:active {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+
+/* --- Modal de previsualización de Michi --- */
+.michi-modal {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.michi-modal-bg {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(10px);
+  z-index: 1;
+}
+.michi-modal-content {
+  position: relative;
+  z-index: 2;
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 8px 32px rgba(253,38,125,0.15);
+  padding: 24px 24px 56px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 90vw;
+  max-height: 80vh;
+}
+.michi-modal-content img {
+  max-width: 60vw;
+  max-height: 60vh;
+  border-radius: 18px;
+  box-shadow: 0 2px 16px #fd267d44;
+}
+.michi-modal-actions {
+  position: absolute;
+  left: 0; right: 0;
+  bottom: 16px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 48px;
+  z-index: 3;
+}
+.michi-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #fd267d;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  z-index: 4;
+}
+.michi-modal-close:hover {
+  background: #ff6036;
+}
+
+/* --- Flechas de recarga centradas dentro del carrusel --- */
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-300%);
+  background: #fff;
+  color: #fd267d;
+  border: none;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  font-size: 2rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s;
+  z-index: 2;
+  -webkit-transition: background 0.2s, color 0.2s;
+  -moz-transition: background 0.2s, color 0.2s;
+  -ms-transition: background 0.2s, color 0.2s;
+  -o-transition: background 0.2s, color 0.2s;
+  -webkit-transform: translateY(-300%);
+  -moz-transform: translateY(-300%);
+  -ms-transform: translateY(-300%);
+  -o-transform: translateY(-300%);
+}
+.carousel-arrow.left {
+  left: 12px;
+}
+.carousel-arrow.right {
+  right: 12px;
+}
+.carousel-arrow:hover {
+  background: #fd267d;
+  color: #fff;
+}
